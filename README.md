@@ -1,4 +1,14 @@
-# PlayGround
+# NEON RUMBLE
+
+A complete, browser-playable 2D arcade fighter. Open `index.html` in a browser or serve this folder with any static web server.
+
+## How to play
+
+- Choose one of three fighters, then select **Neon Alley** or **Sun Temple**.
+- Defeat the CPU in a best-of-three match; win two rounds to take the circuit.
+- **Move:** A / D or arrow keys · **Jump:** W / ↑ · **Guard:** Space
+- **Jab:** F · **Kick:** G · **Special:** H (uses meter) · **Pause:** Esc
+- On phones and tablets, use the on-screen directional and action buttons.
 
 <!-- omgithub:readme:start -->
 ## 🚀 Build, play, and remix with OMGithub
