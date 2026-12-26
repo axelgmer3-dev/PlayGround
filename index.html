@@ -38,14 +38,14 @@ const fighters=[
  {name:'VEX',title:'VOLT WITCH',emoji:'⚡',skin:'#e4b3a7',hair:'#8ee9df',main:'#7357d9',light:'#b6a7ff',accent:'#72f8e7',style:'Tricky · ranged',speed:1,power:1}
 ];
 const stages=[{name:'NEON ALLEY',emoji:'🌃',sub:'SHINJUKU · 02:17 AM',sky:'#101a38',glow:'#fa4d9a',ground:'#242638'},{name:'SUN TEMPLE',emoji:'⛩️',sub:'KYOTO · LAST LIGHT',sky:'#54334e',glow:'#ffc16b',ground:'#463544'}];
-let playerIndex=0,stageIndex=0,mode='title',gameTime=0,last=0,round=1,gameOverTimer=0,particles=[],shake=0;
+let playerIndex=0,stageIndex=0,mode='title',gameTime=0,last=0,round=1,roundState='fight',roundTimer=0,particles=[],shake=0;
 const keys={};let p1,e1;
 function fighter(index,x,face,isCPU=false){return {spec:fighters[index],x,y:ground,vy:0,face,hp:100,meter:0,attack:null,attackTime:0,hitstun:0,block:false,air:false,walk:0,flash:0,ai:isCPU?Math.random()*1.3:0,brain:0,dead:false}}
 function drawTitle(){mode='title';$('hud').classList.remove('show');$('touch').classList.remove('visible');$('overlay').classList.remove('hidden');$('panel').innerHTML=`<p class="eyebrow">THE UNDERGROUND FIGHTING LEAGUE</p><h1 class="title">NEON<br><span>RUMBLE</span></h1><p class="sub">THREE CHALLENGERS. TWO LEGENDARY ARENAS. ONE LAST ROUND.</p><button class="primary" id="start">PRESS START&nbsp; ↗</button><div class="controls-note"><b>MOVE</b> A / D &nbsp; <b>JUMP</b> W &nbsp; <b>GUARD</b> SPACE<br><b>JAB</b> F &nbsp; <b>KICK</b> G &nbsp; <b>SPECIAL</b> H &nbsp; <b>PAUSE</b> ESC<br>Touch controls available on mobile · First to 2 rounds wins</div>`;$('start').onclick=showCharacters}
 function showCharacters(){mode='characters';$('panel').innerHTML=`<p class="eyebrow">CHOOSE YOUR FIGHTER</p><h2 class="select-title">WHO'S YOUR MAIN?</h2><div class="cards">${fighters.map((f,i)=>`<button class="card ${i===playerIndex?'selected':''}" data-char="${i}"><div class="portrait" style="color:${f.light}">${f.emoji}</div><strong>${f.name}</strong><small>${f.title}</small></button>`).join('')}</div><div class="details" id="details"></div><button class="primary" id="next">SELECT ARENA&nbsp; →</button><div class="controls-note">A / D to browse · ENTER to confirm</div>`;updateDetails();document.querySelectorAll('[data-char]').forEach(b=>b.onclick=()=>{playerIndex=+b.dataset.char;showCharacters()});$('next').onclick=showStages}
 function updateDetails(){$('details').textContent=`${fighters[playerIndex].style.toUpperCase()}  ·  ${fighters[playerIndex].title}`}
 function showStages(){mode='stages';$('panel').innerHTML=`<p class="eyebrow">PICK YOUR BATTLEFIELD</p><h2 class="select-title">CHOOSE THE STAGE</h2><div class="cards stage-cards">${stages.map((s,i)=>`<button class="card ${i===stageIndex?'selected':''}" data-stage="${i}"><div class="portrait">${s.emoji}</div><strong>${s.name}</strong><small>${s.sub}</small></button>`).join('')}</div><div class="details">BEST OF THREE · CPU CHALLENGE</div><div class="select-actions"><button class="secondary" id="back">← FIGHTER</button><button class="primary" id="fight">LET'S FIGHT&nbsp; ⚔</button></div>`;document.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{stageIndex=+b.dataset.stage;showStages()});$('back').onclick=showCharacters;$('fight').onclick=startMatch}
-function startMatch(){round=1;p1=fighter(playerIndex,300,1);e1=fighter((playerIndex+1+Math.floor(Math.random()*2))%3,660,-1,true);p1.rounds=0;e1.rounds=0;mode='fight';gameTime=60;$('overlay').classList.add('hidden');$('hud').classList.add('show');$('touch').classList.add('visible');$('roundnum').textContent='01';$('pname').textContent=p1.spec.name;$('ename').textContent=e1.spec.name;updateHud();announce('ROUND 1','FIGHT!')}
+function startMatch(){round=1;roundState='intro';roundTimer=1.8;p1=fighter(playerIndex,300,1);e1=fighter((playerIndex+1+Math.floor(Math.random()*2))%3,660,-1,true);p1.rounds=0;e1.rounds=0;paused=false;mode='fight';gameTime=60;$('overlay').classList.add('hidden');$('hud').classList.add('show');$('touch').classList.add('visible');$('roundnum').textContent='01';$('pname').textContent=p1.spec.name;$('ename').textContent=e1.spec.name;updateHud();announce('ROUND 1','FIGHT!')}
 let announcement='',announceTimer=0;function announce(a,b){announcement=a+'  ·  '+b;announceTimer=1.5}
 function updateHud(){$('php').style.width=p1.hp+'%';$('ehp').style.width=e1.hp+'%';$('pmeter').style.width=p1.meter+'%';$('emeter').style.width=e1.meter+'%';$('timer').textContent=Math.ceil(gameTime);$('pwins').textContent='● '.repeat(p1.rounds)+'○ '.repeat(2-p1.rounds);$('ewins').textContent='● '.repeat(e1.rounds)+'○ '.repeat(2-e1.rounds)}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -58,8 +58,52 @@ function moveFighter(f,other,dt,isPlayer){f.flash=Math.max(0,f.flash-dt);f.hitst
  if(dir){f.x+=dir*f.spec.speed*(f.attack?45:220)*dt;f.walk+=dt*12}
  f.face=f.x<other.x?1:-1;f.vy+=1200*dt;f.y+=f.vy*dt;if(f.y>=ground){f.y=ground;f.vy=0;f.air=false}f.x=clamp(f.x,75,885)}
 function spawnBurst(x,y,color,count){for(let i=0;i<count;i++){let a=Math.random()*Math.PI*2,s=50+Math.random()*240;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.25+Math.random()*.35,color,r:2+Math.random()*4})}}
-function finishRound(){if(mode!=='fight')return;let winner=p1.hp>e1.hp?p1:e1;if(Math.ceil(gameTime)<=0&&p1.hp===e1.hp)winner=null;if(winner)winner.rounds++;updateHud();if(p1.rounds>=2||e1.rounds>=2){mode='result';$('touch').classList.remove('visible');$('hud').classList.remove('show');$('overlay').classList.remove('hidden');let win=p1.rounds>=2;$('panel').innerHTML=`<p class="eyebrow">${win?'CIRCUIT CHAMPION':'DEFEAT · RUN IT BACK'}</p><h1 class="title">${win?'YOU':'CPU'}<br><span>${win?'RULE':'WINS'}</span></h1><p class="sub">${win?'THE CROWD KNOWS YOUR NAME.':'THE UNDERGROUND ISN’T DONE WITH YOU.'}</p><button class="primary" id="again">REMATCH&nbsp; ↻</button> <button class="secondary" id="menu">MAIN MENU</button>`;$('again').onclick=startMatch;$('menu').onclick=drawTitle}else{round++;$('roundnum').textContent='0'+round;p1.hp=100;e1.hp=100;p1.meter=clamp(p1.meter+20,0,100);e1.meter=clamp(e1.meter+20,0,100);p1.x=300;p1.y=ground;p1.attack=null;e1.x=660;e1.y=ground;e1.attack=null;gameTime=60;updateHud();announce(`ROUND ${round}`,'READY!')}}
-function frame(t){let dt=Math.min((t-last)/1000||0,.033);last=t;if(mode==='fight'&&!paused){gameTime=Math.max(0,gameTime-dt);moveFighter(p1,e1,dt,true);moveFighter(e1,p1,dt,false);if(p1.hp<=0||e1.hp<=0||gameTime<=0)finishRound();if(announceTimer>0)announceTimer-=dt;updateHud()}draw();requestAnimationFrame(frame)}
+let roundWinner=null;
+function finishRound(){
+ if(mode!=='fight'||roundState==='finish')return;
+ roundState='finish';roundTimer=2.2;
+ roundWinner=p1.hp>e1.hp?p1:e1;
+ if(Math.ceil(gameTime)<=0&&p1.hp===e1.hp)roundWinner=null;
+ if(roundWinner)roundWinner.rounds++;
+ updateHud();
+ if(roundWinner===p1)announce('K.O.','YOU TAKE THE ROUND');
+ else if(roundWinner===e1)announce('K.O.','CPU TAKES THE ROUND');
+ else announce('TIME','DRAW ROUND');
+}
+function showResult(){
+ mode='result';roundState='fight';$('touch').classList.remove('visible');$('hud').classList.remove('show');$('overlay').classList.remove('hidden');
+ let win=p1.rounds>=2;
+ $('panel').innerHTML=`<p class="eyebrow">${win?'CIRCUIT CHAMPION':'DEFEAT · RUN IT BACK'}</p><h1 class="title">${win?'YOU':'CPU'}<br><span>${win?'RULE':'WINS'}</span></h1><p class="sub">${win?'THE CROWD KNOWS YOUR NAME.':'THE UNDERGROUND ISN’T DONE WITH YOU.'}</p><button class="primary" id="again">REMATCH&nbsp; ↻</button> <button class="secondary" id="menu">MAIN MENU</button>`;
+ $('again').onclick=startMatch;$('menu').onclick=drawTitle;
+}
+function resetNextRound(){
+ round++;$('roundnum').textContent='0'+round;
+ p1.hp=100;e1.hp=100;p1.meter=clamp(p1.meter+20,0,100);e1.meter=clamp(e1.meter+20,0,100);
+ p1.x=300;p1.y=ground;p1.vy=0;p1.attack=null;p1.hitstun=0;p1.dead=false;
+ e1.x=660;e1.y=ground;e1.vy=0;e1.attack=null;e1.hitstun=0;e1.dead=false;
+ gameTime=60;roundState='intro';roundTimer=1.8;updateHud();announce(`ROUND ${round}`,'READY!');
+}
+function frame(t){
+ let dt=Math.min((t-last)/1000||0,.033);last=t;
+ if(mode==='fight'&&!paused){
+  if(roundState==='intro'){
+   roundTimer-=dt;
+   if(roundTimer<=0)roundState='fight';
+  }else if(roundState==='fight'){
+   gameTime=Math.max(0,gameTime-dt);
+   moveFighter(p1,e1,dt,true);moveFighter(e1,p1,dt,false);
+   if(p1.hp<=0||e1.hp<=0||gameTime<=0)finishRound();
+  }else if(roundState==='finish'){
+   roundTimer-=dt;
+   if(roundTimer<=0){
+    if(p1.rounds>=2||e1.rounds>=2)showResult();
+    else resetNextRound();
+   }
+  }
+  if(announceTimer>0)announceTimer-=dt;updateHud();
+ }
+ draw();requestAnimationFrame(frame);
+}
 let paused=false;
 function roundRect(c,x,y,w,h,r,fill,stroke){c.beginPath();c.roundRect(x,y,w,h,r);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=3;c.stroke()}}
 function background(){const s=stages[stageIndex],g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,s.sky);g.addColorStop(.68,stageIndex?'#a6535d':'#352849');g.addColorStop(1,s.ground);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
