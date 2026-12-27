@@ -1,10 +1,20 @@
-# NEON RUMBLE
+# EXTREME COMBAT
 
-A complete, browser-playable 2D arcade fighter. Open `index.html` in a browser or serve this folder with any static web server.
+A complete browser-playable 2.5D mech combat game. Open `index.html` in a browser or serve this folder with any static web server.
+
+## Mech roster
+
+- **Vanguard** — Assault frame
+- **Bulwark** — Siege tank
+- **Nightshade** — Phase ninja
+- **Tempest** — Sky hunter
+- **Crimson** — Cannon unit
+- **Titan** — Juggernaut
+- **Ion** — Volt specter
 
 ## How to play
 
-- Choose one of three fighters, then select **Neon Alley** or **Sun Temple**.
+- Choose one of seven unique mechs, then select **Orbital Foundry** or **Volcano Base**.
 - Defeat the CPU in a best-of-three match; win two rounds to take the circuit.
 - **Move:** A / D or arrow keys · **Jump:** W / ↑ · **Guard:** Space
 - **Jab:** F · **Kick:** G · **Special:** H (uses meter) · **Pause:** Esc
