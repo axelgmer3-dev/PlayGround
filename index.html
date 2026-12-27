@@ -18,7 +18,21 @@
       <button class="sound-button" id="soundToggle" aria-label="Toggle sound"><span>♫</span><i>SOUND ON</i></button>
     </header>
 
-    <section class="screen draft-screen" id="draftScreen">
+    <section class="screen start-screen" id="startScreen">
+      <div class="start-backdrop" aria-hidden="true"></div>
+      <div class="start-content">
+        <p class="start-kicker">MECH ARENA // PROVING GROUNDS</p>
+        <h1>COMBATE<br><em>EXTREMO</em></h1>
+        <div class="start-rule"><span></span><b>3 VS 3 · TAG TEAM</b><span></span></div>
+        <div class="start-actions">
+          <button class="start-button primary" id="startCombatButton"><span>COMBAT</span><b>→</b></button>
+          <button class="start-button" id="startTrainingButton"><span>ENTRENAMIENTO</span><b>⌁</b></button>
+        </div>
+        <p class="start-hint">SELECCIONA TRES UNIDADES ÚNICAS Y LUCHA POR LA ARENA</p>
+      </div>
+    </section>
+
+    <section class="screen draft-screen hidden" id="draftScreen">
       <div class="screen-kicker"><span class="kicker-line"></span> COMBAT SIMULATION // SECTOR 07 <span class="kicker-line"></span></div>
       <div class="draft-heading"><div><p class="eyebrow">BUILD YOUR SQUAD</p><h1>CHOOSE YOUR<br><em>CHAMPIONS.</em></h1></div><div class="heading-note">NO DUPLICATES.<br>THREE MECHS. ONE TEAM.<br><span>MAKE EVERY PICK COUNT.</span></div></div>
       <div class="draft-toolbar"><div class="roster-label"><span class="mini-icon">▦</span> UNIT ROSTER <span class="roster-count">15 AVAILABLE</span></div><div class="pick-progress"><span id="pickCount">0</span><span class="progress-slash">/</span> 3 SELECTED <div class="progress-track"><i id="progressFill"></i></div></div></div>
