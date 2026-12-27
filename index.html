@@ -37,12 +37,12 @@
         <div><p class="eyebrow">ARCHIVO DE CAMPEONES</p><h1>ELIGE TUS<br><em>CAMPEONES.</em></h1></div>
         <button class="back-button" id="championsBackButton"><span>←</span> VOLVER</button>
       </div>
-      <div class="champions-toolbar"><span>15 UNIDADES DISPONIBLES</span><span>SELECCIONA UN CAMPEÓN PARA VER SUS ESTADÍSTICAS</span></div>
+      <div class="champions-toolbar"><span>15 UNIDADES DISPONIBLES</span><span>SELECCIONA UN CAMPEÓN PARA VER SUS ESTADÍSTICAS</span><span class="affinity-legend compact"><span class="legend-title">AFINIDAD</span><span class="aff-pill" data-a="blue">AZUL</span><b>›</b><span class="aff-pill" data-a="yellow">AMARILLO</span><b>›</b><span class="aff-pill" data-a="red">ROJO</span><b>›</b><span class="aff-pill" data-a="blue">AZUL</span></span></div>
       <div class="champion-grid" id="championGrid"></div>
     </section>
 
     <section class="screen arena-screen hidden" id="arenaScreen">
-      <div class="arena-select-header"><div><p class="eyebrow">PROTOCOLO DE ARENA</p><h1>ELIGE TU<br><em>ARENA.</em></h1></div><button class="back-button" id="arenaBackButton"><span>←</span> CAMPEONES</button></div>
+      <div class="arena-select-header"><div><p class="eyebrow">PROTOCOLO DE ARENA</p><h1>ELIGE TU<br><em>ARENA.</em></h1></div><button class="back-button" id="arenaBackButton"><span>←</span> EQUIPO</button></div>
       <div class="arena-select-toolbar"><span>ESCENARIO DE COMBATE</span><span>ELIGE UN ENTORNO PARA LA BATALLA</span></div>
       <div class="arena-grid" id="arenaGrid"></div>
       <div class="arena-select-footer"><span id="selectedArenaLabel">SELECCIONA UN ESCENARIO</span><button class="launch-button" id="arenaLaunchButton" disabled><span>INICIAR COMBATE</span><b>→</b></button></div>
@@ -52,6 +52,7 @@
       <div class="screen-kicker"><span class="kicker-line"></span> COMBAT SIMULATION // SECTOR 07 <span class="kicker-line"></span></div>
       <div class="draft-heading"><div><p class="eyebrow">BUILD YOUR SQUAD</p><h1>CHOOSE YOUR<br><em>CHAMPIONS.</em></h1></div><div class="heading-note">NO DUPLICATES.<br>THREE MECHS. ONE TEAM.<br><span>MAKE EVERY PICK COUNT.</span></div></div>
       <div class="draft-toolbar"><div class="roster-label"><span class="mini-icon">▦</span> UNIT ROSTER <span class="roster-count">15 AVAILABLE</span></div><div class="pick-progress"><span id="pickCount">0</span><span class="progress-slash">/</span> 3 SELECTED <div class="progress-track"><i id="progressFill"></i></div></div></div>
+      <div class="affinity-legend"><span class="legend-title">SISTEMA DE AFINIDAD</span><span class="aff-pill" data-a="blue">AZUL</span><b>›</b><span class="aff-pill" data-a="yellow">AMARILLO</span><b>›</b><span class="aff-pill" data-a="red">ROJO</span><b>›</b><span class="aff-pill" data-a="blue">AZUL</span><small>VENTAJA +20% DAÑO · RESISTENCIA −15%</small></div>
       <div class="roster-grid" id="rosterGrid"></div>
       <div class="draft-footer"><div class="draft-tip"><span>ⓘ</span> Select 3 unique units. Your first pick deploys as your point mech.</div><button class="launch-button" id="launchButton" disabled><span>LOCK IN SQUAD</span><b>→</b></button></div>
       <div class="footer-micro"><span>EXTREME COMBAT // PROVING GROUNDS</span><span>BUILD 2.07.26 <i>◆</i> ONLINE</span></div>
@@ -62,14 +63,14 @@
       <div class="combat-hud">
         <div class="fighter-panel player-panel">
           <div class="fighter-meta"><span class="side-tag">PLAYER 01 <i>●</i></span><span class="round-badges" id="playerTeamDots"></span></div>
-          <div class="fighter-name" id="playerName">—</div><div class="fighter-sub" id="playerArchetype">POINT UNIT // —</div>
+          <div class="fighter-name" id="playerName">—</div><div class="fighter-sub"><span id="playerArchetype">POINT UNIT // —</span><i class="affinity-hud" id="playerAffinity"></i></div>
           <div class="hp-row"><span>HP</span><div class="hp-track"><i id="playerHpBar"></i></div><b id="playerHpText">1000</b></div>
           <div class="energy-row"><span>ENERGY</span><div class="energy-track"><i id="playerEnergyBar"></i></div></div>
         </div>
-        <div class="match-score"><div class="round-label">ROUND</div><div class="round-number" id="roundNum">01<span> / 02</span></div><div class="score-label">SCORE <b id="scoreText">0 — 0</b></div></div>
+        <div class="match-score"><div class="round-label">ROUND</div><div class="round-number" id="roundNum">01<span> / 02</span></div><div class="score-label">SCORE <b id="scoreText">0 — 0</b></div><div class="vs-affinity neutral" id="vsAffinity"></div></div>
         <div class="fighter-panel enemy-panel">
           <div class="fighter-meta"><span class="side-tag">CPU OPPONENT <i>●</i></span><span class="round-badges" id="enemyTeamDots"></span></div>
-          <div class="fighter-name" id="enemyName">—</div><div class="fighter-sub" id="enemyArchetype">POINT UNIT // —</div>
+          <div class="fighter-name" id="enemyName">—</div><div class="fighter-sub"><span id="enemyArchetype">POINT UNIT // —</span><i class="affinity-hud" id="enemyAffinity"></i></div>
           <div class="hp-row"><span>HP</span><div class="hp-track"><i id="enemyHpBar"></i></div><b id="enemyHpText">1000</b></div>
           <div class="energy-row"><span>ENERGY</span><div class="energy-track"><i id="enemyEnergyBar"></i></div></div>
         </div>
@@ -87,7 +88,7 @@
           <h2 id="championDetailName">VANGUARD</h2>
           <p class="detail-role" id="championDetailRole">Especialista en presión ofensiva</p>
           <div class="detail-stats" id="championDetailStats"></div>
-          <div class="detail-kit"><span>HABILIDAD ESPECIAL</span><strong id="championDetailKit">RUSHDOWN</strong><p id="championDetailAbility">Cadenas de golpes rápidos con cancelación de recuperación.</p></div>
+          <div class="detail-affinity" id="championDetailAffinity"></div><div class="detail-kit"><span>HABILIDAD ESPECIAL</span><strong id="championDetailKit">RUSHDOWN</strong><p id="championDetailAbility">Cadenas de golpes rápidos con cancelación de recuperación.</p></div>
         </div>
       </div>
     </div>
