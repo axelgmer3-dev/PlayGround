@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#070b12" />
-  <title>Extreme Combat — Mech Arena</title>
+  <title>Combate Extremo — Mech Arena</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -26,10 +26,19 @@
         <div class="start-rule"><span></span><b>3 VS 3 · TAG TEAM</b><span></span></div>
         <div class="start-actions">
           <button class="start-button primary" id="startCombatButton"><span>COMBAT</span><b>→</b></button>
-          <button class="start-button" id="startTrainingButton"><span>ENTRENAMIENTO</span><b>⌁</b></button>
+          <button class="start-button" id="startChampionsButton"><span>CHAMPIONS</span><b>⌁</b></button>
         </div>
         <p class="start-hint">SELECCIONA TRES UNIDADES ÚNICAS Y LUCHA POR LA ARENA</p>
       </div>
+    </section>
+
+    <section class="screen champions-screen hidden" id="championsScreen">
+      <div class="champions-header">
+        <div><p class="eyebrow">ARCHIVO DE CAMPEONES</p><h1>ELIGE TUS<br><em>CAMPEONES.</em></h1></div>
+        <button class="back-button" id="championsBackButton"><span>←</span> VOLVER</button>
+      </div>
+      <div class="champions-toolbar"><span>15 UNIDADES DISPONIBLES</span><span>SELECCIONA UN CAMPEÓN PARA VER SUS ESTADÍSTICAS</span></div>
+      <div class="champion-grid" id="championGrid"></div>
     </section>
 
     <section class="screen draft-screen hidden" id="draftScreen">
@@ -62,6 +71,19 @@
       <div class="battle-bottom"><div class="team-strip"><span class="strip-label">YOUR SQUAD</span><div id="playerReserveCards" class="reserve-cards"></div></div><div class="control-legend"><span><kbd>A</kbd><kbd>D</kbd> MOVE</span><span><kbd>J</kbd> STRIKE</span><span><kbd>K</kbd> HEAVY</span><span><kbd>L</kbd> SPECIAL</span><span><kbd>Q</kbd><kbd>E</kbd> TAG</span><span><kbd>SPACE</kbd> DASH</span></div></div>
       <div class="mobile-controls" id="mobileControls"><button data-action="left">◀</button><button data-action="right">▶</button><button data-action="attack">J</button><button data-action="heavy">K</button><button data-action="special">L</button><button data-action="swap">TAG</button></div>
     </section>
+    <div class="champion-detail-backdrop hidden" id="championDetailBackdrop" role="dialog" aria-modal="true" aria-labelledby="championDetailName">
+      <div class="champion-detail-modal">
+        <button class="detail-close" id="championDetailClose" aria-label="Cerrar">✕</button>
+        <div class="detail-art" id="championDetailArt"></div>
+        <div class="detail-copy">
+          <p class="detail-kicker" id="championDetailType">CLASE DE MECH</p>
+          <h2 id="championDetailName">VANGUARD</h2>
+          <p class="detail-role" id="championDetailRole">Especialista en presión ofensiva</p>
+          <div class="detail-stats" id="championDetailStats"></div>
+          <div class="detail-kit"><span>HABILIDAD ESPECIAL</span><strong id="championDetailKit">RUSHDOWN</strong><p id="championDetailAbility">Cadenas de golpes rápidos con cancelación de recuperación.</p></div>
+        </div>
+      </div>
+    </div>
     <div class="modal-backdrop hidden" id="modalBackdrop"><div class="result-modal"><div class="result-kicker" id="resultKicker">ROUND COMPLETE</div><h2 id="resultTitle">VICTORY</h2><p id="resultCopy">The arena is yours.</p><div class="result-stats" id="resultStats"></div><button class="launch-button" id="resultButton"><span>CONTINUE</span><b>→</b></button></div></div>
     <footer class="site-footer"><span>© 2089 EXTREME COMBAT DIVISION</span><span>FIGHT WITH HONOR <b>✦</b> OR DON'T FIGHT AT ALL</span><span>V 2.07.26</span></footer>
   </main>
