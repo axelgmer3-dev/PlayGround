@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b12" />
+  <title>Extreme Combat — Mech Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Extreme Combat home"><span class="brand-mark">X</span><span>EXTREME<span class="brand-light">COMBAT</span></span></a>
+      <div class="top-meta"><span class="online-dot"></span> ARENA NETWORK <b>●●●●</b></div>
+      <button class="sound-button" id="soundToggle" aria-label="Toggle sound"><span>♫</span><i>SOUND ON</i></button>
+    </header>
+
+    <section class="screen draft-screen" id="draftScreen">
+      <div class="screen-kicker"><span class="kicker-line"></span> COMBAT SIMULATION // SECTOR 07 <span class="kicker-line"></span></div>
+      <div class="draft-heading"><div><p class="eyebrow">BUILD YOUR SQUAD</p><h1>CHOOSE YOUR<br><em>CHAMPIONS.</em></h1></div><div class="heading-note">NO DUPLICATES.<br>THREE MECHS. ONE TEAM.<br><span>MAKE EVERY PICK COUNT.</span></div></div>
+      <div class="draft-toolbar"><div class="roster-label"><span class="mini-icon">▦</span> UNIT ROSTER <span class="roster-count">15 AVAILABLE</span></div><div class="pick-progress"><span id="pickCount">0</span><span class="progress-slash">/</span> 3 SELECTED <div class="progress-track"><i id="progressFill"></i></div></div></div>
+      <div class="roster-grid" id="rosterGrid"></div>
+      <div class="draft-footer"><div class="draft-tip"><span>ⓘ</span> Select 3 unique units. Your first pick deploys as your point mech.</div><button class="launch-button" id="launchButton" disabled><span>LOCK IN SQUAD</span><b>→</b></button></div>
+      <div class="footer-micro"><span>EXTREME COMBAT // PROVING GROUNDS</span><span>BUILD 2.07.26 <i>◆</i> ONLINE</span></div>
+    </section>
+
+    <section class="screen battle-screen hidden" id="battleScreen">
+      <div class="battle-topline"><span><i class="live-dot"></i> LIVE MATCH</span><span>PROVING GROUNDS <b>/</b> SECTOR 07</span><span id="stateLabel">ROUND 01 — DROP IN</span></div>
+      <div class="combat-hud">
+        <div class="fighter-panel player-panel">
+          <div class="fighter-meta"><span class="side-tag">PLAYER 01 <i>●</i></span><span class="round-badges" id="playerTeamDots"></span></div>
+          <div class="fighter-name" id="playerName">—</div><div class="fighter-sub" id="playerArchetype">POINT UNIT // —</div>
+          <div class="hp-row"><span>HP</span><div class="hp-track"><i id="playerHpBar"></i></div><b id="playerHpText">1000</b></div>
+          <div class="energy-row"><span>ENERGY</span><div class="energy-track"><i id="playerEnergyBar"></i></div></div>
+        </div>
+        <div class="match-score"><div class="round-label">ROUND</div><div class="round-number" id="roundNum">01<span> / 02</span></div><div class="score-label">SCORE <b id="scoreText">0 — 0</b></div></div>
+        <div class="fighter-panel enemy-panel">
+          <div class="fighter-meta"><span class="side-tag">CPU OPPONENT <i>●</i></span><span class="round-badges" id="enemyTeamDots"></span></div>
+          <div class="fighter-name" id="enemyName">—</div><div class="fighter-sub" id="enemyArchetype">POINT UNIT // —</div>
+          <div class="hp-row"><span>HP</span><div class="hp-track"><i id="enemyHpBar"></i></div><b id="enemyHpText">1000</b></div>
+          <div class="energy-row"><span>ENERGY</span><div class="energy-track"><i id="enemyEnergyBar"></i></div></div>
+        </div>
+      </div>
+      <div class="arena-wrap"><canvas id="arena" aria-label="3D mech combat arena"></canvas><div class="arena-vignette"></div><div class="arena-callout" id="arenaCallout"><span>WARNING</span><b>COMBATANTS INBOUND</b></div><div class="combo-display" id="comboDisplay"></div><div class="arena-bottom"><span>▰ <b id="arenaRound">ROUND 01</b> &nbsp;·&nbsp; PROVING GROUNDS</span><span id="arenaStatus">LOCKING CAMERA...</span></div></div>
+      <div class="battle-bottom"><div class="team-strip"><span class="strip-label">YOUR SQUAD</span><div id="playerReserveCards" class="reserve-cards"></div></div><div class="control-legend"><span><kbd>A</kbd><kbd>D</kbd> MOVE</span><span><kbd>J</kbd> STRIKE</span><span><kbd>K</kbd> HEAVY</span><span><kbd>L</kbd> SPECIAL</span><span><kbd>Q</kbd><kbd>E</kbd> TAG</span><span><kbd>SPACE</kbd> DASH</span></div></div>
+      <div class="mobile-controls" id="mobileControls"><button data-action="left">◀</button><button data-action="right">▶</button><button data-action="attack">J</button><button data-action="heavy">K</button><button data-action="special">L</button><button data-action="swap">TAG</button></div>
+    </section>
+    <div class="modal-backdrop hidden" id="modalBackdrop"><div class="result-modal"><div class="result-kicker" id="resultKicker">ROUND COMPLETE</div><h2 id="resultTitle">VICTORY</h2><p id="resultCopy">The arena is yours.</p><div class="result-stats" id="resultStats"></div><button class="launch-button" id="resultButton"><span>CONTINUE</span><b>→</b></button></div></div>
+    <footer class="site-footer"><span>© 2089 EXTREME COMBAT DIVISION</span><span>FIGHT WITH HONOR <b>✦</b> OR DON'T FIGHT AT ALL</span><span>V 2.07.26</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
