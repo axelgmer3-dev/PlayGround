@@ -37,7 +37,7 @@
         <div><p class="eyebrow">ARCHIVO DE CAMPEONES</p><h1>ELIGE TUS<br><em>CAMPEONES.</em></h1></div>
         <button class="back-button" id="championsBackButton"><span>←</span> VOLVER</button>
       </div>
-      <div class="champions-toolbar"><span>15 UNIDADES DISPONIBLES</span><span>SELECCIONA UN CAMPEÓN PARA VER SUS ESTADÍSTICAS</span><span class="affinity-legend compact"><span class="legend-title">AFINIDAD</span><span class="aff-pill" data-a="blue">AZUL</span><b>›</b><span class="aff-pill" data-a="yellow">AMARILLO</span><b>›</b><span class="aff-pill" data-a="red">ROJO</span><b>›</b><span class="aff-pill" data-a="blue">AZUL</span></span></div>
+      <div class="champions-toolbar"><span id="championCount">18 UNIDADES DISPONIBLES</span><div class="champion-filters" role="group" aria-label="Filtrar por afinidad"><button class="champion-filter active" data-filter="all">TODOS</button><button class="champion-filter" data-filter="blue">AZUL</button><button class="champion-filter" data-filter="yellow">AMARILLO</button><button class="champion-filter" data-filter="red">ROJO</button></div><span class="archive-help">SELECCIONA UN CAMPEÓN PARA VER SUS ESTADÍSTICAS</span></div>
       <div class="champion-grid" id="championGrid"></div>
     </section>
 
@@ -51,7 +51,7 @@
     <section class="screen draft-screen hidden" id="draftScreen">
       <div class="screen-kicker"><span class="kicker-line"></span> COMBAT SIMULATION // SECTOR 07 <span class="kicker-line"></span></div>
       <div class="draft-heading"><div><p class="eyebrow">BUILD YOUR SQUAD</p><h1>CHOOSE YOUR<br><em>CHAMPIONS.</em></h1></div><div class="heading-note">NO DUPLICATES.<br>THREE MECHS. ONE TEAM.<br><span>MAKE EVERY PICK COUNT.</span></div></div>
-      <div class="draft-toolbar"><div class="roster-label"><span class="mini-icon">▦</span> UNIT ROSTER <span class="roster-count">15 AVAILABLE</span></div><div class="pick-progress"><span id="pickCount">0</span><span class="progress-slash">/</span> 3 SELECTED <div class="progress-track"><i id="progressFill"></i></div></div></div>
+      <div class="draft-toolbar"><div class="roster-label"><span class="mini-icon">▦</span> UNIT ROSTER <span class="roster-count">18 AVAILABLE</span></div><div class="pick-progress"><span id="pickCount">0</span><span class="progress-slash">/</span> 3 SELECTED <div class="progress-track"><i id="progressFill"></i></div></div></div>
       <div class="affinity-legend"><span class="legend-title">SISTEMA DE AFINIDAD</span><span class="aff-pill" data-a="blue">AZUL</span><b>›</b><span class="aff-pill" data-a="yellow">AMARILLO</span><b>›</b><span class="aff-pill" data-a="red">ROJO</span><b>›</b><span class="aff-pill" data-a="blue">AZUL</span><small>VENTAJA +20% DAÑO · RESISTENCIA −15%</small></div>
       <div class="roster-grid" id="rosterGrid"></div>
       <div class="draft-footer"><div class="draft-tip"><span>ⓘ</span> Select 3 unique units. Your first pick deploys as your point mech.</div><button class="launch-button" id="launchButton" disabled><span>LOCK IN SQUAD</span><b>→</b></button></div>
